@@ -1,22 +1,22 @@
 /* Before/after: one video file holds the source (top half) and the result (bottom half).
    Each frame is drawn into one canvas twice, the source clipped at the divider, so the two sides can never drift.
    Without JS the page shows the pre-rendered slider video instead (noscript). */
-(function () {
-  var stage = document.getElementById('ba');
-  var video = document.getElementById('ba-video');
+var baAll = [];
+function baSlider(id, STILL) {   /* STILL: the paused frame matches the poster, the divider through the person */
+  var stage = document.getElementById(id);
+  var video = document.getElementById(id + '-video');
   if (!stage || !video || !stage.querySelector('canvas').getContext) return;
   var canvas = stage.querySelector('canvas');
   var ctx = canvas.getContext('2d');
-  var range = document.getElementById('ba-range');
-  var ctrl = document.getElementById('ba-ctrl');
-  var playBtn = document.getElementById('ba-play');
+  var range = document.getElementById(id + '-range');
+  var ctrl = document.getElementById(id + '-ctrl');
+  var playBtn = document.getElementById(id + '-play');
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  var STILL = 12.0;            /* the paused frame matches the poster: the divider through the face */
   var pos = 0.5, loaded = false, started = false, userPaused = false, inView = false, dragging = false, raf = 0;
 
   stage.hidden = false;
   ctrl.hidden = false;
-  var how = document.getElementById('ba-how');
+  var how = document.getElementById(id + '-how');
   if (how) how.hidden = false;
 
   function draw() {
@@ -75,18 +75,10 @@
   playBtn.addEventListener('click', function () {
     if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); }
   });
-  /* one video at a time: a video someone starts pauses every other one, and the slider's muted loop
-     never starts while another video is playing */
+  /* the slider's muted loop never starts while another video is playing */
   function othersPlaying() {
     return Array.prototype.some.call(document.querySelectorAll('video'), function (v) { return v !== video && !v.paused; });
   }
-  document.addEventListener('play', function (e) {
-    var t = e.target;
-    if (!t || t.tagName !== 'VIDEO') return;
-    Array.prototype.forEach.call(document.querySelectorAll('video'), function (v) {
-      if (v !== t && !v.paused) v.pause();
-    });
-  }, true);
 
   range.addEventListener('input', function () { setPos(range.value / 100); });
   function fromPointer(e) { var r = stage.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width); }
@@ -102,6 +94,9 @@
   stage.addEventListener('pointercancel', stop);
   stage.addEventListener('lostpointercapture', stop);
 
+  function maybePlay() { if (inView && !reduce.matches && !userPaused && !othersPlaying()) play(true); }
+  baAll.push(maybePlay);   /* a slider that scrolls away lets one still in view start */
+
   /* Load when the stage comes near; autoplay muted only when motion is welcome and the viewer hasn't paused it. */
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
@@ -112,8 +107,8 @@
     new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         inView = en.isIntersecting;
-        if (inView && !reduce.matches && !userPaused && !othersPlaying()) play(true);
-        else if (!inView && !video.paused) video.pause();
+        if (inView) maybePlay();
+        else if (!video.paused) { video.pause(); setTimeout(function () { baAll.forEach(function (f) { f(); }); }, 0); }
       });
     }, { threshold: 0.35 }).observe(stage);
   } else {
@@ -122,4 +117,14 @@
 
   setPos(0.5);
   setButtons();
-})();
+}
+/* one video at a time: a video someone starts pauses every other one */
+document.addEventListener('play', function (e) {
+  var t = e.target;
+  if (!t || t.tagName !== 'VIDEO') return;
+  Array.prototype.forEach.call(document.querySelectorAll('video'), function (v) {
+    if (v !== t && !v.paused) v.pause();
+  });
+}, true);
+baSlider('ba', 12.0);
+baSlider('ba2', 3.5);

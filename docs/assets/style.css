@@ -119,6 +119,11 @@ li::marker { color: var(--ink); }
 .ba aside h3 { margin: 0 0 12px; font-size: 19px; }
 .fallback video { display: block; width: 100%; border-radius: 28px; background: var(--stage); }
 
+/* a second, upright before/after: the stage capped by the viewport height, the sheet gets the wider column */
+.ba.tall { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: 64px; }
+.ba.tall .stage { aspect-ratio: 720 / 1266; width: min(100%, calc(78vh * 720 / 1266)); }
+.ba .ba-title { margin: 0 0 14px; font-size: 19px; }
+
 /* more results: one before/after video per run, captions say what holds and what breaks */
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start; }
 .gallery h3 { margin: 0 0 14px; font-size: 19px; }
@@ -186,7 +191,7 @@ footer { background: var(--blue); margin-top: 24px; }
 
 @media (max-width: 1000px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 44px; padding-bottom: 56px; }
-  .ba, .flow, .shots figure, .gallery { grid-template-columns: minmax(0, 1fr); }
+  .ba, .ba.tall, .flow, .shots figure, .gallery { grid-template-columns: minmax(0, 1fr); }
   .shots figcaption { order: 0; padding-top: 0; max-width: 620px; }
   .ba aside { max-width: 560px; }
 }
