@@ -120,7 +120,8 @@ li::marker { color: var(--ink); }
 .fallback video { display: block; width: 100%; border-radius: 28px; background: var(--stage); }
 
 /* a second, upright before/after: the stage capped by the viewport height, the sheet gets the wider column */
-.ba.tall { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: 64px; }
+.ba + .ba { margin-top: 64px; }
+.ba.tall { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .ba.tall .stage { aspect-ratio: 720 / 1266; width: min(100%, calc(78vh * 720 / 1266)); }
 .ba .ba-title { margin: 0 0 14px; font-size: 19px; }
 

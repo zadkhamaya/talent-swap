@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0033FF">
 <title>talent-swap: same take, a different person</title>
 <meta name="description" content="A case study: a pipeline that puts a new person into an existing video with MiniMax H3. The take is cut into chained pieces, each checked against the source, then joined back into one shot.">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the case study</a>
@@ -88,25 +88,43 @@
       </figure>
     </aside>
   </div>
+  <div class="ba">
+    <div>
+      <h3 class="ba-title">Serum close-up, 15&nbsp;s</h3>
+      <div class="stage" id="ba3" hidden>
+        <img src="assets/poster-serum-compare.jpg" width="1280" height="682" alt="">
+        <canvas width="1280" height="682" aria-hidden="true"></canvas>
+        <input type="range" id="ba3-range" min="0" max="100" step="1" value="62" aria-label="Serum close-up before and after divider. Left of the line is the source, right is the result.">
+        <span class="line"></span>
+        <span class="knob"><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span>
+        <span class="tag before">Before</span><span class="tag after">After</span>
+      </div>
+      <div class="ctrl" id="ba3-ctrl" hidden>
+        <button type="button" class="ghost" id="ba3-play" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg><span>Play</span></button>
+      </div>
+      <video id="ba3-video" data-src="assets/compare-serum.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video>
+      <noscript><div class="fallback"><video controls playsinline preload="metadata" poster="assets/poster-serum.jpg" src="assets/result-serum.mp4" aria-label="Serum close-up, the source above the result"></video></div></noscript>
+      <p class="note">Source: Pexels stock video 7306719, the first 15&nbsp;s, resampled from 25 to 24&nbsp;fps. Result: 1920&nbsp;&times;&nbsp;1024 at 24&nbsp;fps, three chained pieces on an NVIDIA RTX A6000. Every piece measured speed 1.000 with at most 2 frames of lag. The stock clip has no sound.</p>
+    </div>
+    <aside aria-labelledby="h-sheet3">
+      <h3 id="h-sheet3">The look it was given</h3>
+      <figure>
+        <img src="assets/sheet-serum.jpg" width="1600" height="900" alt="Character sheet: a woman with a black chin-length bob and bangs in a white terry bathrobe, seen from the front, side and back, with three face close-ups and three hand close-ups showing red nails" loading="lazy">
+        <figcaption>Her hands, the phone and the serum bottle are in frame the whole time, so this sheet adds close-ups of the face, hands and red nails.</figcaption>
+      </figure>
+    </aside>
+  </div>
 </div></section>
 
 <section id="results" aria-labelledby="h-results"><div class="wrap">
-  <h2 id="h-results">More runs</h2>
-  <p class="intro">Two more stock clips. Breakdance plays as a wipe, with the source left of the moving line and the result right of it. In the serum close-up the source plays above the result.</p>
-  <div class="gallery">
+  <h2 id="h-results">One more run</h2>
+  <p class="intro">Breakdance plays as a wipe, with the source left of the moving line and the result right of it.</p>
+  <div class="gallery one">
     <figure>
       <h3>Breakdance, 17.8&nbsp;s</h3>
       <video class="media r" width="1280" height="728" controls playsinline preload="metadata" poster="assets/poster-breakdance.jpg" src="assets/result-breakdance.mp4" aria-label="Breakdance, before and after, 18 seconds with sound"></video>
       <figcaption>
         <p>Pexels stock video 9344627, with spins and floor work, swapped with the same character sheet. Four chained pieces on an NVIDIA A6000. Every piece measured speed 1.000 with at most 2 frames of lag, and the sound matched the source.</p>
-      </figcaption>
-    </figure>
-    <figure>
-      <h3>Serum close-up, 15&nbsp;s</h3>
-      <video class="media r" width="1080" height="1152" controls playsinline preload="metadata" poster="assets/poster-serum.jpg" src="assets/result-serum.mp4" aria-label="Serum close-up, the source above the result, 15 seconds, no sound"></video>
-      <figcaption>
-        <p>Pexels stock video 7306719, the first 15 seconds. Her hands, the phone and the serum bottle are in frame the whole time, so this character sheet adds close-ups of the face, hands and red nails. Three chained pieces on an NVIDIA RTX A6000. Every piece measured speed 1.000 with at most 2 frames of lag. The clip has no sound.</p>
-        <a class="sheet-thumb" href="assets/sheet-serum.jpg" aria-label="Open the full-size character sheet for the serum close-up"><img src="assets/sheet-serum.jpg" width="1600" height="900" alt="Character sheet: a woman with a black chin-length bob and bangs in a white terry bathrobe, seen from the front, side and back, with three face close-ups and three hand close-ups showing red nails" loading="lazy"></a>
       </figcaption>
     </figure>
   </div>
@@ -201,6 +219,6 @@
   <span class="name">Geofrie A. Putra</span>
   <p>Also: <a href="https://latent.zadkhamaya.xyz/ad-versions/">the ad-versions case study</a> &middot; <a href="https://www.linkedin.com/in/geofrieazaryaputra/">LinkedIn</a></p>
 </div></div></footer>
-<script src="assets/compare.js?v=3"></script>
+<script src="assets/compare.js?v=4"></script>
 </body>
 </html>

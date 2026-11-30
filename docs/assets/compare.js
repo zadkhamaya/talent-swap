@@ -2,7 +2,7 @@
    Each frame is drawn into one canvas twice, the source clipped at the divider, so the two sides can never drift.
    Without JS the page shows the pre-rendered slider video instead (noscript). */
 var baAll = [];
-function baSlider(id, STILL) {   /* STILL: the paused frame matches the poster, the divider through the person */
+function baSlider(id, STILL, START) {   /* STILL: the paused frame matches the poster, the divider through the person */
   var stage = document.getElementById(id);
   var video = document.getElementById(id + '-video');
   if (!stage || !video || !stage.querySelector('canvas').getContext) return;
@@ -115,7 +115,7 @@ function baSlider(id, STILL) {   /* STILL: the paused frame matches the poster, 
     load();
   }
 
-  setPos(0.5);
+  setPos(START || 0.5);
   setButtons();
 }
 /* one video at a time: a video someone starts pauses every other one */
@@ -128,3 +128,4 @@ document.addEventListener('play', function (e) {
 }, true);
 baSlider('ba', 12.0);
 baSlider('ba2', 3.5);
+baSlider('ba3', 3.0, 0.62);   /* the divider starts through her face */
