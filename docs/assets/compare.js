@@ -1,7 +1,10 @@
 /* Before/after: one video file holds the source (top half) and the result (bottom half).
    Each frame is drawn into one canvas twice, the source clipped at the divider, so the two sides can never drift.
-   Without JS the page shows the pre-rendered slider video instead (noscript). */
+   Without JS the page shows the pre-rendered slider video instead (noscript).
+   On a phone, or with data saver on, nothing loads until the viewer touches the slider or presses Play. */
 var baAll = [];
+var baLite = (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) ||
+             !!(navigator.connection && navigator.connection.saveData);
 function baSlider(id, STILL, START) {   /* STILL: the paused frame matches the poster, the divider through the person */
   var stage = document.getElementById(id);
   var video = document.getElementById(id + '-video');
@@ -12,7 +15,7 @@ function baSlider(id, STILL, START) {   /* STILL: the paused frame matches the p
   var ctrl = document.getElementById(id + '-ctrl');
   var playBtn = document.getElementById(id + '-play');
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  var pos = 0.5, loaded = false, started = false, userPaused = false, inView = false, dragging = false, raf = 0;
+  var pos = 0.5, loaded = false, started = false, stillDone = false, userPaused = false, inView = false, dragging = false, raf = 0;
 
   stage.hidden = false;
   ctrl.hidden = false;
@@ -48,16 +51,12 @@ function baSlider(id, STILL, START) {   /* STILL: the paused frame matches the p
   }
   function play(auto) {
     load();
-    if (!started) {                /* the first autoplay starts at the top of the clip, not at the still */
-      started = true;
-      if (auto && video.readyState >= 1) { try { video.currentTime = 0; } catch (err) {} }
-    }
+    started = true;                /* playback runs on from the still, so the composed frame is the first one seen */
     var p = video.play();
     if (p && p.catch) p.catch(function () { setButtons(); });
   }
   function setButtons() {
     var playing = !video.paused;
-    playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     playBtn.querySelector('span').textContent = playing ? 'Pause' : 'Play';
     playBtn.querySelector('svg').innerHTML = playing
       ? '<path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/>'
@@ -65,13 +64,14 @@ function baSlider(id, STILL, START) {   /* STILL: the paused frame matches the p
   }
 
   video.addEventListener('loadeddata', function () {
-    if (video.paused && !started) { video.currentTime = STILL; }
+    if (!stillDone) { stillDone = true; try { video.currentTime = STILL; } catch (err) {} }   /* playback starts on the composed still */
     draw();
   });
   video.addEventListener('seeked', draw);
   video.addEventListener('play', function () { setButtons(); if (!raf) raf = requestAnimationFrame(tick); });
   video.addEventListener('pause', function () { setButtons(); draw(); });
 
+  playBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });   /* a button on the stage is not a drag */
   playBtn.addEventListener('click', function () {
     if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); }
   });
@@ -81,9 +81,11 @@ function baSlider(id, STILL, START) {   /* STILL: the paused frame matches the p
   }
 
   range.addEventListener('input', function () { setPos(range.value / 100); });
+  range.addEventListener('focus', load);
   function fromPointer(e) { var r = stage.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width); }
   stage.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    load();
     dragging = true;
     try { stage.setPointerCapture(e.pointerId); } catch (err) {}
     fromPointer(e);
@@ -94,14 +96,14 @@ function baSlider(id, STILL, START) {   /* STILL: the paused frame matches the p
   stage.addEventListener('pointercancel', stop);
   stage.addEventListener('lostpointercapture', stop);
 
-  function maybePlay() { if (inView && !reduce.matches && !userPaused && !othersPlaying()) play(true); }
+  function maybePlay() { if (inView && !baLite && !reduce.matches && !userPaused && !othersPlaying()) play(true); }
   baAll.push(maybePlay);   /* a slider that scrolls away lets one still in view start */
 
   /* Load when the stage comes near; autoplay muted only when motion is welcome and the viewer hasn't paused it. */
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) load();
+        if (en.isIntersecting && !baLite) load();
       });
     }, { rootMargin: '600px 0px' }).observe(stage);
     new IntersectionObserver(function (entries) {
@@ -118,6 +120,18 @@ function baSlider(id, STILL, START) {   /* STILL: the paused frame matches the p
   setPos(START || 0.5);
   setButtons();
 }
+/* A video with data-overlay shows a play button instead of the paused control bar, which would cover the picture;
+   its controls appear once it plays. */
+Array.prototype.forEach.call(document.querySelectorAll('video[data-overlay]'), function (v) {
+  v.controls = false;
+  var box = document.createElement('div'); box.className = 'vid';
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'play';
+  b.setAttribute('aria-label', 'Play: ' + (v.getAttribute('aria-label') || 'video'));
+  b.addEventListener('click', function () { v.controls = true; b.hidden = true; v.play(); });
+  v.addEventListener('play', function () { v.controls = true; b.hidden = true; });
+  v.parentNode.insertBefore(box, v); box.appendChild(v); box.appendChild(b);
+});
 /* one video at a time: a video someone starts pauses every other one */
 document.addEventListener('play', function (e) {
   var t = e.target;
@@ -127,5 +141,5 @@ document.addEventListener('play', function (e) {
   });
 }, true);
 baSlider('ba', 12.0);
-baSlider('ba2', 3.5);
+baSlider('ba2', 3.5, 0.38);   /* the divider starts left of the player, so both sides show */
 baSlider('ba3', 3.0, 0.62);   /* the divider starts through her face */

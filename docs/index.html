@@ -7,14 +7,14 @@
 <meta name="theme-color" content="#0033FF">
 <title>talent-swap: same take, a different person</title>
 <meta name="description" content="A case study: a pipeline that puts a new person into an existing video with MiniMax H3. The take is cut into chained pieces, each checked against the source, then joined back into one shot.">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the case study</a>
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top">Geofrie A. Putra</a>
-    <span class="page"><span>Creative technologist&nbsp;&middot;<span class="cs"> Case study&nbsp;&middot;</span> <a href="https://www.linkedin.com/in/geofrieazaryaputra/">LinkedIn</a></span></span>
+    <nav class="page" aria-label="Page context"><span>Creative technologist<span class="cs"> &middot; Case study</span></span><a href="https://www.linkedin.com/in/geofrieazaryaputra/">LinkedIn</a></nav>
   </div>
 </header>
 
@@ -22,16 +22,21 @@
 <div class="wrap hero" id="top">
   <div class="hero-text">
     <h1><span class="ln">Same take.</span> <span class="ln">A different person.</span></h1>
-    <p class="lede">I built a pipeline that puts a new person into an existing video. One character sheet sets the face, hair and clothes, and the performance, camera move, room and soundtrack stay as shot. It cuts the take into pieces of about five seconds, generates each one with MiniMax H3 on a rented GPU, checks its timing against the source and joins the pieces back into one shot.</p>
+    <p class="lede">I built a pipeline that puts a new person into an existing video. One character sheet sets the face, hair and clothes; the performance, camera move, room and sound stay as shot. The take is cut into pieces of about five seconds, each generated with MiniMax H3 on a cloud GPU, checked against the source and joined back into one shot.</p>
     <p class="links">
       <a class="btn" href="#before-after">Compare before and after</a>
       <a class="tlink" href="#how">How it works</a>
     </p>
   </div>
   <figure>
-    <video class="media" controls playsinline preload="metadata" poster="assets/poster-run.jpg" src="assets/run.mp4" aria-label="The Swap page running a 39-second take, 50 seconds with sound"></video>
+    <video class="media" controls playsinline preload="metadata" poster="assets/poster-run.jpg" src="assets/run.mp4" aria-label="The Swap page running a 39-second take, 50 seconds with sound" data-overlay></video>
     <figcaption>The Swap page in my toolkit running a 39-second take, from upload to the joined result. 50 s, with sound.</figcaption>
   </figure>
+  <dl class="facts" aria-label="The 39-second run in numbers">
+    <div><dt>The take</dt><dd><b>39 s</b> 8 chained pieces, 939 frames at 24 fps</dd></div>
+    <div><dt>Timing against the source</dt><dd><b>1.000&ndash;1.012</b> speed in every piece, at most 3 frames of lag</dd></div>
+    <div><dt>GPU cost</dt><dd><b>$2.14</b> 4 h 58 min on one cloud GPU, one rerun included</dd></div>
+  </dl>
 </div>
 
 <section id="before-after" aria-labelledby="h-ba"><div class="wrap">
@@ -39,10 +44,11 @@
   <p class="intro">The whole 39-second stock clip in eight chained pieces: the run in the video above.<span id="ba-how" hidden> Drag the line, or focus it and use the arrow keys. Both halves play from one video file, so they can't drift apart.</span></p>
   <div class="ba">
     <div>
+      <h3 class="ba-title">Stairwell dance, 39&nbsp;s</h3>
       <div class="stage" id="ba" hidden>
         <img src="assets/poster-compare.jpg" width="1280" height="682" alt="">
         <canvas width="1280" height="682" aria-hidden="true"></canvas>
-        <input type="range" id="ba-range" min="0" max="100" step="1" value="50" aria-label="Before and after divider. Left of the line is the source, right is the result.">
+        <input type="range" id="ba-range" min="0" max="100" step="2" value="50" aria-label="Before and after divider. Left of the line is the source, right is the result.">
         <span class="line"></span>
         <span class="knob"><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span>
         <span class="tag before">Before</span><span class="tag after">After</span>
@@ -55,9 +61,9 @@
       <p class="note">Source: Pexels stock video 10265181, all 39&nbsp;s, resampled from 25 to 24&nbsp;fps. Result: 1920&nbsp;&times;&nbsp;1024 at 24&nbsp;fps. The stock clip has no sound.</p>
     </div>
     <aside aria-labelledby="h-sheet">
-      <h3 id="h-sheet">The look it was given</h3>
+      <h3 id="h-sheet">Character sheet</h3>
       <figure>
-        <img src="assets/sheet.jpg" width="1600" height="900" alt="Character sheet: a short-haired man in a black zdkh hoodie, blue jeans and white sneakers, seen from the front, side and back, with six head angles and close-ups of the face, hoodie, shoes and jeans" loading="lazy">
+        <a class="zoom" href="assets/sheet.jpg" target="_blank" rel="noopener"><img src="assets/sheet.jpg" width="1600" height="900" alt="Character sheet: a short-haired man in a black zdkh hoodie, blue jeans and white sneakers, seen from the front, side and back, with six head angles and close-ups of the face, hoodie, shoes and jeans" loading="lazy"><span>Full size</span></a>
         <figcaption>One character sheet, generated in Magnific. The face, hair and clothes come from the sheet, while the moves, framing and light come from the source.</figcaption>
       </figure>
     </aside>
@@ -68,7 +74,7 @@
       <div class="stage" id="ba2" hidden>
         <img src="assets/poster-freestyle-compare.jpg" width="720" height="1266" alt="">
         <canvas width="720" height="1266" aria-hidden="true"></canvas>
-        <input type="range" id="ba2-range" min="0" max="100" step="1" value="50" aria-label="Freestyle before and after divider. Left of the line is the source, right is the result.">
+        <input type="range" id="ba2-range" min="0" max="100" step="2" value="38" aria-label="Freestyle before and after divider. Left of the line is the source, right is the result.">
         <span class="line"></span>
         <span class="knob"><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span>
         <span class="tag before">Before</span><span class="tag after">After</span>
@@ -78,12 +84,12 @@
       </div>
       <video id="ba2-video" data-src="assets/compare-freestyle.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video>
       <noscript><div class="fallback"><video controls playsinline preload="metadata" poster="assets/poster-freestyle.jpg" src="assets/result-freestyle.mp4" aria-label="Football freestyle, the source left of the result"></video></div></noscript>
-      <p class="note">Source: Pexels stock video 36637442, all 13.4&nbsp;s, shot upright for a phone and resampled from 30 to 24&nbsp;fps. Result: 1056&nbsp;&times;&nbsp;1856 at 24&nbsp;fps, three chained pieces on an NVIDIA RTX A6000. The stock clip has no sound.</p>
+      <p class="note">Source: Pexels stock video 36637442, all 13.4&nbsp;s, shot upright for a phone and resampled from 30 to 24&nbsp;fps. Result: 1056&nbsp;&times;&nbsp;1856 at 24&nbsp;fps, three chained pieces on one NVIDIA RTX A6000. The stock clip has no sound.</p>
     </div>
     <aside aria-labelledby="h-sheet2">
-      <h3 id="h-sheet2">The look it was given</h3>
+      <h3 id="h-sheet2">Character sheet</h3>
       <figure>
-        <img src="assets/sheet-freestyle.jpg" width="1600" height="893" alt="Character sheet: a woman with a black chin-length bob and bangs in a red and blue striped football shirt, baggy blue jeans and white sneakers, seen from the front, side and back, with six head angles and close-ups of the shirt, jeans and shoes" loading="lazy">
+        <a class="zoom" href="assets/sheet-freestyle.jpg" target="_blank" rel="noopener"><img src="assets/sheet-freestyle.jpg" width="1600" height="893" alt="Character sheet: a woman with a black chin-length bob and bangs in a red and blue striped football shirt, baggy blue jeans and white sneakers, seen from the front, side and back, with six head angles and close-ups of the shirt, jeans and shoes" loading="lazy"><span>Full size</span></a>
         <figcaption>The ball moves from feet to knees, chest and head, and it stays one ball on every touch. The sheet changes the person and every piece of clothing.</figcaption>
       </figure>
     </aside>
@@ -94,7 +100,7 @@
       <div class="stage" id="ba3" hidden>
         <img src="assets/poster-serum-compare.jpg" width="1280" height="682" alt="">
         <canvas width="1280" height="682" aria-hidden="true"></canvas>
-        <input type="range" id="ba3-range" min="0" max="100" step="1" value="62" aria-label="Serum close-up before and after divider. Left of the line is the source, right is the result.">
+        <input type="range" id="ba3-range" min="0" max="100" step="2" value="62" aria-label="Serum close-up before and after divider. Left of the line is the source, right is the result.">
         <span class="line"></span>
         <span class="knob"><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span>
         <span class="tag before">Before</span><span class="tag after">After</span>
@@ -107,9 +113,9 @@
       <p class="note">Source: Pexels stock video 7306719, the first 15&nbsp;s, resampled from 25 to 24&nbsp;fps. Result: 1920&nbsp;&times;&nbsp;1024 at 24&nbsp;fps, three chained pieces on an NVIDIA RTX A6000. Every piece measured speed 1.000 with at most 2 frames of lag. The stock clip has no sound.</p>
     </div>
     <aside aria-labelledby="h-sheet3">
-      <h3 id="h-sheet3">The look it was given</h3>
+      <h3 id="h-sheet3">Character sheet</h3>
       <figure>
-        <img src="assets/sheet-serum.jpg" width="1600" height="900" alt="Character sheet: a woman with a black chin-length bob and bangs in a white terry bathrobe, seen from the front, side and back, with three face close-ups and three hand close-ups showing red nails" loading="lazy">
+        <a class="zoom" href="assets/sheet-serum.jpg" target="_blank" rel="noopener"><img src="assets/sheet-serum.jpg" width="1600" height="900" alt="Character sheet: a woman with a black chin-length bob and bangs in a white terry bathrobe, seen from the front, side and back, with three face close-ups and three hand close-ups showing red nails" loading="lazy"><span>Full size</span></a>
         <figcaption>Her hands, the phone and the serum bottle are in frame the whole time, so this sheet adds close-ups of the face, hands and red nails.</figcaption>
       </figure>
     </aside>
@@ -122,9 +128,9 @@
   <div class="gallery one">
     <figure>
       <h3>Breakdance, 17.8&nbsp;s</h3>
-      <video class="media r" width="1280" height="728" controls playsinline preload="metadata" poster="assets/poster-breakdance.jpg" src="assets/result-breakdance.mp4" aria-label="Breakdance, before and after, 18 seconds with sound"></video>
+      <video class="media r" width="1280" height="728" controls playsinline preload="metadata" poster="assets/poster-breakdance.jpg" src="assets/result-breakdance.mp4" aria-label="Breakdance, before and after, 17.8 seconds with sound" data-overlay></video>
       <figcaption>
-        <p>Pexels stock video 9344627, with spins and floor work, swapped with the same character sheet. Four chained pieces on an NVIDIA A6000. Every piece measured speed 1.000 with at most 2 frames of lag, and the sound matched the source.</p>
+        <p>Pexels stock video 9344627, with spins and floor work, swapped with the same character sheet. Four chained pieces on one NVIDIA RTX A6000. Every piece measured speed 1.000 with at most 2 frames of lag, and the sound matched the source.</p>
       </figcaption>
     </figure>
   </div>
@@ -147,8 +153,8 @@
       <li><span><b>Read the take.</b> The server measures the clip, looks for hard cuts and lays the timeline out as a frame mosaic.</span></li>
       <li><span><b>Cut it into pieces</b> of about five seconds, never across a hard cut. Pieces from one continuous shot are chained.</span></li>
       <li><span><b>Write one prompt per piece.</b> The character description comes from the sheet and is the same, word for word, in every piece.</span></li>
-      <li><span><b>Generate each piece</b> with MiniMax H3 on a rented GPU. A chained piece is guided by the last 22 frames of the piece before it, which carries the face, clothes and light across the join.</span></li>
-      <li><span><b>Check every piece by machine:</b> frame count, plus speed and lag against the source, matched every half second, and the sound against the source's when the clip has any. Each join is scored by how closely its two frames match. A piece that fails is rerun with one change before the next one is built on it.</span></li>
+      <li><span><b>Generate each piece</b> with MiniMax H3 on a cloud GPU. A chained piece is guided by the last 22 frames of the piece before it, which carries the face, clothes and light across the join.</span></li>
+      <li><span><b>Check every piece by machine:</b> frame count, plus speed and lag (how many frames it runs behind) against the source, matched every half second, and the sound against the source's when the clip has any. Each join is scored by how closely its two frames match (PSNR, higher is closer). A piece that fails is rerun with one change before the next one is built on it.</span></li>
       <li><span><b>Join and retime.</b> The pieces go back together at the source's length with its soundtrack, next to a side-by-side compare.</span></li>
     </ol>
   </div>
@@ -162,26 +168,27 @@
     <div><b>1920&nbsp;&times;&nbsp;1024</b><span>output size, 24 fps</span></div>
     <div><b>1,020 s</b><span>GPU time for the first piece</span></div>
     <div><b>1,428 to 1,453 s</b><span>GPU time for each chained piece, which also reads 22 frames of the piece before</span></div>
-    <div><b>1.000 to 1.012</b><span>speed against the source in every piece, with at most 3 frames of lag</span></div>
-    <div><b>$2.14</b><span>GPU cost: 4 h 58 min of pod time at $0.43/h from start to results, one rerun included</span></div>
   </div>
+  <p class="measure after-nums">GPU cost: 4 h 58 min of cloud GPU time at $0.43 an hour, from start to results, one rerun included: $2.14.</p>
 
-  <h3>The check report</h3>
-  <div class="scroll" tabindex="0" role="region" aria-label="Check report table, scrolls sideways on small screens"><table>
+  <details class="more">
+  <summary>The check report: all 8 pieces</summary>
+  <div class="scroll" tabindex="0" role="region" aria-label="Check report table"><table>
     <thead><tr><th scope="col">Piece</th><th scope="col">GPU time</th><th scope="col">Frames</th><th scope="col">Speed</th><th scope="col">Max lag</th><th scope="col">Join PSNR</th><th scope="col">Score</th></tr></thead>
     <tbody>
-      <tr><td class="p">Piece 1</td><td class="n" data-l="GPU time">1,020 s</td><td class="n" data-l="Frames">118 / 118</td><td class="n" data-l="Speed">1.000</td><td class="n" data-l="Max lag">1 frame</td><td class="n" data-l="Join PSNR">first piece</td><td class="v"><span class="flag ok">100 OK</span></td></tr>
+      <tr><td class="p">Piece 1</td><td class="n" data-l="GPU time">1,020 s</td><td class="n" data-l="Frames">118 / 118</td><td class="n" data-l="Speed">1.000</td><td class="n" data-l="Max lag">1 frame</td><td class="n" data-l="Join PSNR">&mdash;</td><td class="v"><span class="flag ok">100 OK</span></td></tr>
       <tr><td class="p">Piece 2</td><td class="n" data-l="GPU time">1,451 s</td><td class="n" data-l="Frames">117 / 117</td><td class="n" data-l="Speed">1.000</td><td class="n" data-l="Max lag">1 frame</td><td class="n" data-l="Join PSNR">23.8 dB</td><td class="v"><span class="flag ok">100 OK</span></td></tr>
       <tr><td class="p">Piece 3</td><td class="n" data-l="GPU time">1,453 s</td><td class="n" data-l="Frames">117 / 117</td><td class="n" data-l="Speed">1.012</td><td class="n" data-l="Max lag">2 frames</td><td class="n" data-l="Join PSNR">22.1 dB</td><td class="v"><span class="flag ok">93 OK</span></td></tr>
       <tr><td class="p">Piece 4, rerun</td><td class="n" data-l="GPU time">1,428 s</td><td class="n" data-l="Frames">118 / 118</td><td class="n" data-l="Speed">1.000</td><td class="n" data-l="Max lag">1 frame</td><td class="n" data-l="Join PSNR">21.7 dB</td><td class="v"><span class="flag ok">100 OK</span></td></tr>
       <tr><td class="p">Piece 5</td><td class="n" data-l="GPU time">1,450 s</td><td class="n" data-l="Frames">118 / 118</td><td class="n" data-l="Speed">1.000</td><td class="n" data-l="Max lag">1 frame</td><td class="n" data-l="Join PSNR">20.1 dB</td><td class="v"><span class="flag ok">100 OK</span></td></tr>
-      <tr><td class="p">Piece 6</td><td class="n" data-l="GPU time">1,450 s</td><td class="n" data-l="Frames">117 / 117</td><td class="n" data-l="Speed">1.000</td><td class="n" data-l="Max lag">1 frame</td><td class="n" data-l="Join PSNR">21.4 dB</td><td class="v"><span class="flag">69 warning</span></td></tr>
+      <tr><td class="p">Piece 6</td><td class="n" data-l="GPU time">1,450 s</td><td class="n" data-l="Frames">117 / 117</td><td class="n" data-l="Speed">1.000</td><td class="n" data-l="Max lag">1 frame</td><td class="n" data-l="Join PSNR">21.4 dB</td><td class="v"><span class="flag warn">69 warning</span></td></tr>
       <tr><td class="p">Piece 7</td><td class="n" data-l="GPU time">1,439 s</td><td class="n" data-l="Frames">117 / 117</td><td class="n" data-l="Speed">1.000</td><td class="n" data-l="Max lag">2 frames</td><td class="n" data-l="Join PSNR">20.4 dB</td><td class="v"><span class="flag ok">95 OK</span></td></tr>
       <tr><td class="p">Piece 8</td><td class="n" data-l="GPU time">1,439 s</td><td class="n" data-l="Frames">117 / 118</td><td class="n" data-l="Speed">1.000</td><td class="n" data-l="Max lag">3 frames</td><td class="n" data-l="Join PSNR">25.9 dB</td><td class="v"><span class="flag ok">90 OK</span></td></tr>
     </tbody>
   </table></div>
   <p class="limits-line">Limits: speed 0.95 to 1.05, lag up to 7 frames. Scores of 70 and up are OK, 50 to 69 a warning.</p>
-  <p class="measure" style="margin-top:22px">Piece 4's first take scored 67 because a thin gold chain from the source showed at the neck. I reran it, and the rerun scored 100.</p>
+  </details>
+  <p class="measure after-more">Piece 4's first take scored 67 because a thin gold chain from the source showed at the neck. I reran it, and the rerun scored 100.</p>
 
   <h3>What the first test caught</h3>
   <p class="measure">The first test was 19 seconds in four pieces on an L40S, on 12 November. Its chained pieces played at 1.03 to 1.06 times the source speed, and each join froze for 7 or 8 frames. The workflow fed each chained piece 22 frames of context but started its motion reference at the piece's own first frame, so the two were out of step. I patched it to start the reference 22 frames early. This run and the Breakdance run used the patched workflow.</p>
@@ -192,15 +199,15 @@
   <p class="intro">The same pipeline runs from a page in my creative toolkit, with no terminal. Each piece waits for my decision before the next one starts.</p>
   <div class="shots">
     <figure>
-      <div class="shotframe"><a href="assets/page-inputs.jpg" aria-label="Open the full-size screenshot of the input step"><img src="assets/page-inputs.jpg" width="1600" height="564" alt="The Swap page's input step: a saved video, one saved character sheet, and a Read the video button" loading="lazy"></a></div>
+      <div class="shotframe"><a href="assets/page-inputs.jpg" aria-label="Open the full-size screenshot of the input step" target="_blank" rel="noopener"><img src="assets/page-inputs.jpg" width="1600" height="564" alt="The Swap page's input step: a saved video, one saved character sheet, and a Read the video button" loading="lazy"><span class="zoom-label">Full size</span></a></div>
       <figcaption><span class="label">01 Inputs</span>The take and one character sheet, saved on the server. No GPU time is used yet. (The sheet's file name is blurred.)</figcaption>
     </figure>
     <figure>
-      <div class="shotframe"><a href="assets/page-cut.jpg" aria-label="Open the full-size screenshot of the cut step"><img src="assets/page-cut.jpg" width="1600" height="746" alt="The cut step: Claude's reading of the timeline in six phases with three notes, next to the range, resolution and piece length options" loading="lazy"></a></div>
+      <div class="shotframe"><a href="assets/page-cut.jpg" aria-label="Open the full-size screenshot of the cut step" target="_blank" rel="noopener"><img src="assets/page-cut.jpg" width="1600" height="746" alt="The cut step: Claude's reading of the timeline in six phases with three notes, next to the range, resolution and piece length options" loading="lazy"><span class="zoom-label">Full size</span></a></div>
       <figcaption><span class="label">02 Cut</span>Claude reads the timeline and proposes the cut; I choose the range and piece length.</figcaption>
     </figure>
     <figure>
-      <div class="shotframe"><a href="assets/page-check.jpg" aria-label="Open the full-size screenshot of the check step"><img src="assets/page-check.jpg" width="1600" height="486" alt="The check step for piece 1-1: source and output side by side, and a score card reading 100, with timing, character and motion each at 100" loading="lazy"></a></div>
+      <div class="shotframe"><a href="assets/page-check.jpg" aria-label="Open the full-size screenshot of the check step" target="_blank" rel="noopener"><img src="assets/page-check.jpg" width="1600" height="486" alt="The check step for piece 1-1: source and output side by side, and a score card reading 100, with timing, character and motion each at 100" loading="lazy"><span class="zoom-label">Full size</span></a></div>
       <figcaption><span class="label">03 Check</span>Source and output play in sync next to scores for timing, character and motion. Then I continue or rerun.</figcaption>
     </figure>
   </div>
@@ -208,7 +215,7 @@
 </div></section>
 
 <section id="closing" class="closing" aria-label="About this study"><div class="wrap">
-  <p class="nda">Client work is under NDA. I can walk you through it in an interview.</p>
+  <p class="nda">Client work is under NDA. I can walk you through it in an interview: <a href="https://www.linkedin.com/in/geofrieazaryaputra/">message me on LinkedIn</a>.</p>
   <div class="small">
     <p>This is a personal study, not client or commercial work. The new people are AI-generated, and the source clips are Pexels stock videos 10265181, 9344627, 7306719 and 36637442. Music in the run video: "Cat Walk" by Arulo (Mixkit).</p>
   </div>
@@ -217,8 +224,8 @@
 
 <footer><div class="wrap"><div class="close">
   <span class="name">Geofrie A. Putra</span>
-  <p>Also: <a href="https://latent.zadkhamaya.xyz/ad-versions/">the ad-versions case study</a> &middot; <a href="https://www.linkedin.com/in/geofrieazaryaputra/">LinkedIn</a></p>
+  <p>Get in touch on <a href="https://www.linkedin.com/in/geofrieazaryaputra/">LinkedIn</a> &middot; More: <a href="https://latent.zadkhamaya.xyz/ad-versions/">ad-versions</a> &middot; <a href="https://latent.zadkhamaya.xyz/clean-plate/">clean plate</a></p>
 </div></div></footer>
-<script src="assets/compare.js?v=4"></script>
+<script src="assets/compare.js?v=5"></script>
 </body>
 </html>
