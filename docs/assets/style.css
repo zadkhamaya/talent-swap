@@ -202,12 +202,10 @@ details.more > .scroll { margin-top: 18px; }
 .shots figcaption { color: var(--text); font-size: 15px; }
 .shots figcaption .label { display: block; margin-bottom: 6px; }
 
-/* closing: the NDA line and credits */
-.nda { margin-top: 44px; max-width: 640px; font: 600 19px/1.45 var(--font-text); color: var(--text); }
-.nda a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+/* closing: the credits */
 .small { margin-top: 22px; max-width: 72ch; font-size: 14px; line-height: 1.5; color: var(--text-3); }
 .small p + p { margin-top: 6px; }
-.closing .nda { margin-top: 0; }
+.closing .small { margin-top: 0; }
 
 footer { margin-top: 24px; }
 /* footer: the kit's closing band on blue; contact and links on top, the wordmark across the full width, the clock under it */
@@ -280,7 +278,6 @@ footer { margin-top: 24px; }
   td.v { order: 1; margin-left: auto; }
   td.n { order: 2; flex: 0 0 auto; width: calc(50% - 8px); font-size: 13px; }
   td.n::before { content: attr(data-l); display: block; font: var(--label); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
-  .nda { font-size: 17px; }
   .flow img { border-radius: 20px; }
   .close { padding: 30px 0 36px; }
   .btn { height: 52px; }
